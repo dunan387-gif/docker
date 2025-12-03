@@ -1,0 +1,11 @@
+Bare-PCB-images-dataset/
+*.ipynb
+__pycache__/
+.git/
+.gitignore
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.DS_Store
+node_modules/

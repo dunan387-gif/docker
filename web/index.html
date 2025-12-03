@@ -1,0 +1,104 @@
+<!--
+  页面入口：上传两张PCB图片并展示检测结果
+  结构说明：
+  - header: 标题与副标题
+  - main.container: 左侧上传与参数，右侧分析结果
+  - grid/card: 双列卡片布局
+  - thumbs/list: 结果缩略图与缺陷列表
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图像异常点检测系统</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>图像异常点检测系统</h1>
+      <p>基于 OpenCV 的图像差分与异常检测</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 左侧：上传与参数；右侧：分析结果 -->
+    <div class="grid">
+      <section class="card">
+        <h2>上传图片</h2>
+        <div class="upload-grid">
+          <!-- 模板图片选择/拖拽 -->
+          <div class="uploader">
+            <label for="templateInput">模板图片</label>
+            <div id="templateDrop" class="dropzone">拖放或点击选择</div>
+            <input id="templateInput" type="file" accept="image/*" hidden>
+            <div id="templateName" class="filename"></div>
+          </div>
+          <!-- 待测图片选择/拖拽 -->
+          <div class="uploader">
+            <label for="testInput">待测图片</label>
+            <div id="testDrop" class="dropzone">拖放或点击选择</div>
+            <input id="testInput" type="file" accept="image/*" hidden>
+            <div id="testName" class="filename"></div>
+          </div>
+        </div>
+        <!-- 待测图片预览 -->
+        <div class="preview">
+          <img id="testPreview" alt="待测预览">
+        </div>
+        <!-- 参数区：面积阈值、去噪强度、合格上限 -->
+        <div class="form-row">
+          <label for="minArea">最小检测面积</label>
+          <input id="minArea" type="range" min="10" max="2000" step="10" value="300">
+          <span id="minAreaVal" class="value">300</span>
+        </div>
+        <div class="form-row">
+          <label for="denoise">去噪强度</label>
+          <input id="denoise" type="range" min="1" max="11" step="2" value="5">
+          <span id="denoiseVal" class="value">5</span>
+        </div>
+        <div class="form-row">
+          <label for="maxDefects">合格缺陷上限</label>
+          <input id="maxDefects" type="number" min="0" value="0">
+        </div>
+        <button id="startBtn" class="primary">开始检测</button>
+      </section>
+
+      <section class="card">
+        <h2>分析结果</h2>
+        <!-- 顶部统计：数量与状态 -->
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-title">发现缺陷</div>
+            <div id="defectCount" class="stat-num">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-title">状态</div>
+            <div id="statusText" class="stat-badge">未开始</div>
+          </div>
+        </div>
+        <!-- 两张缩略图：差分图与标注图 -->
+        <div class="thumbs">
+          <div>
+            <div class="thumb-title">检测差分</div>
+            <img id="diffThumb" class="thumb" alt="差分图">
+          </div>
+          <div>
+            <div class="thumb-title">标注结果</div>
+            <img id="overlayThumb" class="thumb" alt="标注图">
+          </div>
+        </div>
+        <!-- 缺陷列表：坐标与尺寸 -->
+        <ul id="defectList" class="list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <small>本地服务运行中</small>
+  </footer>
+
+  <script src="/assets/script.js"></script>
+</body>
+</html>

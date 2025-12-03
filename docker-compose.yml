@@ -1,0 +1,47 @@
+version: '3.6'
+services:
+  pcb-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pcb-detector:latest
+    container_name: pcb-detector2
+    restart: unless-stopped
+    # 移除platform配置
+    ports:
+      - "49401:8000"
+    volumes:
+      - ./Bare-PCB-images-dataset:/app/Bare-PCB-images-dataset:ro
+      - ./web:/app/web:ro
+    environment:
+      SMTP_HOST: smtp.qq.com
+      SMTP_PORT: 465
+      SMTP_USER: ${SMTP_USER:-3584069863@qq.com}
+      SMTP_PASS: aaxexegvvqpechei
+      ALERT_TO: ${ALERT_TO:-3335193618@qq.com}
+      MYSQL_HOST: mysql
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-12345}
+      MYSQL_DB: defects_db
+    depends_on:
+      - mysql
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-defects
+    restart: unless-stopped
+    # 移除platform配置
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-12345}
+      MYSQL_DATABASE: defects_db
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+volumes:
+  mysql-data: {}
